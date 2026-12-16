@@ -5,6 +5,7 @@ export const site = {
 	ogImage: '/og.png',
 	description: 'UX/UI design and frontend development studio — we find what is actually broken in your product experience, then design and build the fix.',
 	location: 'Bangkok / Working worldwide',
+	email: 'yunjisk@gmail.com',
 };
 
 export const navItems = [

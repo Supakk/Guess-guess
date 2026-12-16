@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ui/ContactForm';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
 	title: 'Contact',
@@ -26,7 +27,18 @@ export default async function ContactPage({
 					Thank you — your enquiry is on its way. We usually reply within two working days.
 				</p>
 			) : (
-				<ContactForm className="mt-12 max-w-2xl sm:mt-20" />
+				<>
+					{sent === 'false' && (
+						<p className="mt-12 max-w-2xl text-lg leading-8 text-[#c1734a]" role="alert">
+							Sorry, your enquiry could not be sent. Please email us directly.
+						</p>
+					)}
+					<ContactForm className="mt-12 max-w-2xl sm:mt-20" />
+					<p className="mt-6 max-w-2xl text-[#a89a86]">
+						Or email us at{' '}
+						<a className="underline underline-offset-4 hover:text-[#c1734a]" href={`mailto:${site.email}`}>{site.email}</a>
+					</p>
+				</>
 			)}
 		</section>
 	);
