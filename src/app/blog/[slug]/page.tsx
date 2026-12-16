@@ -6,6 +6,9 @@ import { site } from '@/lib/site';
 
 type Params = { params: Promise<{ slug: string }> };
 
+// Unknown slugs 404 without reading `content/`, which does not exist on Workers.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
 	return (await getPosts()).map((post) => ({ slug: post.slug }));
 }
